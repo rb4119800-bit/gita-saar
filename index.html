@@ -1,0 +1,197 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101016">
+<title>GITA SĀR</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#101016;color:#fff;
+ font-family:Arial,sans-serif;padding-bottom:85px
+}
+header{
+ padding:24px 20px;
+ background:linear-gradient(140deg,#292044,#11101a);
+}
+.logo{font-size:27px;font-weight:bold;color:#f5c56b}
+.tag{color:#c5b9a5;font-size:13px;margin-top:7px}
+h2{font-size:23px}
+section{padding:18px;display:none}
+section.active{display:block}
+.card{
+ background:#1c1b26;border:1px solid #353142;
+ border-radius:16px;padding:18px;margin:14px 0;
+}
+.verse{
+ color:#f5c56b;font-size:22px;
+ line-height:1.7;text-align:center
+}
+.meaning{color:#ddd;line-height:1.7}
+button{
+ border:0;border-radius:12px;padding:13px 17px;
+ background:#e8b85e;color:#17131b;
+ font-weight:bold;font-size:14px;cursor:pointer
+}
+.secondary{background:#333044;color:white}
+nav{
+ position:fixed;bottom:0;left:0;width:100%;
+ background:#1b1a23;display:flex;
+ justify-content:space-around;padding:12px 3px;
+ border-top:1px solid #393543;
+}
+nav button{
+ background:none;color:#aaa;padding:8px 5px;
+ font-size:12px
+}
+nav button.selected{color:#f5c56b}
+input,select{
+ width:100%;padding:14px;border-radius:10px;
+ background:#282633;color:white;
+ border:1px solid #514a60;margin:10px 0;
+ font-size:15px
+}
+.chatbox{min-height:250px}
+.msg{
+ padding:13px;margin:10px 0;border-radius:12px;
+ background:#292638;line-height:1.5
+}
+.user{background:#493b2d;text-align:right}
+small{color:#aaa}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">🕉 GITA SĀR</div>
+ <div class="tag">Wisdom of Krishna · Guide for Life</div>
+</header>
+
+<section id="home" class="active">
+ <h2>Welcome, Seeker 🙏</h2>
+ <p style="color:#bbb">Find peace, purpose and wisdom through the Bhagavad Gita.</p>
+
+ <div class="card">
+  <small>VERSE OF THE DAY · 2.47</small>
+  <div class="verse">
+   कर्मण्येवाधिकारस्ते मा फलेषु कदाचन।
+  </div>
+  <p class="meaning">
+   तुम्हारा अधिकार केवल कर्म करने में है,
+   उसके फलों में कभी नहीं।
+  </p>
+  <button onclick="show('library')">Explore Gita →</button>
+ </div>
+
+ <h2>Explore Your Journey</h2>
+ <div class="card" onclick="show('library')">
+  📖 <b>Gita Library</b>
+  <p class="meaning">Explore chapters and shlokas.</p>
+ </div>
+ <div class="card" onclick="show('chat')">
+  🦚 <b>Krishna AI Guide</b>
+  <p class="meaning">Ask questions about life and wisdom.</p>
+ </div>
+</section>
+
+<section id="library">
+ <h2>📖 Gita Library</h2>
+ <p class="meaning">Explore the eternal wisdom of the Bhagavad Gita.</p>
+ <div class="card">
+  <small>CHAPTER 2 · SĀNKHYA YOGA</small>
+  <h3>Verse 2.47</h3>
+  <div class="verse">कर्मण्येवाधिकारस्ते मा फलेषु कदाचन।</div>
+  <p class="meaning">कर्म करो, लेकिन फल के प्रति आसक्ति मत रखो।</p>
+  <hr style="border-color:#444">
+  <p class="meaning"><b>English</b><br>
+  You have the right to perform your duty, but not to the fruits of your actions.</p>
+ </div>
+ <div class="card">
+  <small>CHAPTER 2</small>
+  <h3>Verse 2.14</h3>
+  <div class="verse">मात्रास्पर्शास्तु कौन्तेय शीतोष्णसुखदुःखदाः।</div>
+  <p class="meaning">सुख और दुःख जीवन में आते-जाते रहते हैं। धैर्य रखना सीखो।</p>
+ </div>
+ <div class="card">
+  <small>CHAPTER 18</small>
+  <h3>Chapter 18 · Moksha Sannyasa Yoga</h3>
+  <p class="meaning">कर्म, त्याग और मुक्ति का ज्ञान।</p>
+ </div>
+</section>
+
+<section id="chat">
+ <h2>🦚 Krishna AI Guide</h2>
+ <p class="meaning">Ask a question and explore wisdom inspired by the Gita.</p>
+ <div class="card chatbox" id="messages">
+  <div class="msg">🙏 नमस्ते! आज तुम्हारे मन में क्या प्रश्न है?</div>
+ </div>
+ <input id="question" placeholder="Ask anything about life...">
+ <button onclick="ask()">Send Message ➤</button>
+ <p><small>Demo mode: Sample answers only. AI API is not connected yet.</small></p>
+</section>
+
+<section id="profile">
+ <h2>👤 Your Profile</h2>
+ <div class="card">
+  <div class="verse">🕉</div>
+  <h3 style="text-align:center">GITA SĀR Seeker</h3>
+  <p class="meaning" style="text-align:center">Your spiritual journey begins here.</p>
+ </div>
+ <div class="card">
+  <h3>Language / भाषा</h3>
+  <select id="language">
+   <option>Hindi</option>
+   <option>English</option>
+   <option>Sanskrit</option>
+  </select>
+  <button class="secondary" onclick="alert('Language preference selected!')">Save Preference</button>
+ </div>
+ <div class="card">
+  <h3>About GITA SĀR</h3>
+  <p class="meaning">A modern way to explore the timeless wisdom of the Bhagavad Gita.</p>
+  <small>Version 1.0 · Made with devotion 🧡</small>
+ </div>
+</section>
+
+<nav>
+ <button class="selected" onclick="show('home',this)">🏠<br>Home</button>
+ <button onclick="show('library',this)">📖<br>Library</button>
+ <button onclick="show('chat',this)">🦚<br>Krishna AI</button>
+ <button onclick="show('profile',this)">👤<br>Profile</button>
+</nav>
+
+<script>
+function show(id,btn){
+ document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('nav button').forEach(b=>b.classList.remove('selected'));
+ if(btn)btn.classList.add('selected');
+ else{
+  const index=['home','library','chat','profile'].indexOf(id);
+  document.querySelectorAll('nav button')[index].classList.add('selected');
+ }
+ window.scrollTo(0,0);
+}
+
+function ask(){
+ const q=document.getElementById('question');
+ if(!q.value.trim())return;
+ const box=document.getElementById('messages');
+ const msg=document.createElement('div');
+ msg.className='msg user';
+ msg.textContent=q.value;
+ box.appendChild(msg);
+ const reply=document.createElement('div');
+ reply.className='msg';
+ reply.textContent='गीता हमें सिखाती है कि कठिन परिस्थितियों में भी धैर्य रखो, सही कर्म करो और अपने मन को शांत रखने का प्रयास करो। अपने प्रश्न पर गहराई से विचार करो।';
+ box.appendChild(reply);
+ q.value='';
+ box.scrollTop=box.scrollHeight;
+}
+</script>
+</body>
+</html>
